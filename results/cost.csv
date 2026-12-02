@@ -1,0 +1,4 @@
+model,sec_per_track,dim,vectors_per_track,kB_one_vector,kB_all_vectors
+chroma,1.6769,900,1.0000,3.6000,3.6000
+clews,0.2291,1024,47.5812,4.0960,194.8928
+livi,0.5757,768,8.8500,3.0720,27.1872

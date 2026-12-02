@@ -1,0 +1,10 @@
+.venv/
+.tools/
+.cache/
+.tmp/
+ext/
+data/
+results/emb/
+__pycache__/
+.pytest_cache/
+*.pyc
