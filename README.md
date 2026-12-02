@@ -1,4 +1,4 @@
-# Music version identification beyond lyrics
+# Finding cover songs when the lyrics are missing
 
 Version identification means finding every recording of the same song: a live take, a cover by another artist, an acoustic or an instrumental version. [LIVI](https://github.com/deezer/LIVI-Lyrics-Informed-Version-Identification) (Affolter et al., 2026, [arXiv 2601.11262](https://arxiv.org/abs/2601.11262)) does this from lyrics: it maps audio to a lyrics embedding without transcribing it. Its authors state that it is restricted to music with enough vocals and suggest harmonic features as a complement.
 
