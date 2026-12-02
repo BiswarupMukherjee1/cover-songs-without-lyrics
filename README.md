@@ -87,16 +87,19 @@ The Demucs figure is the median gap between finished files, so it includes mp3 w
 ## Limits
 
 - **Covers80 is small and old.** The intervals are wide, and 160 recordings say nothing about ranking against millions of distractors.
-- **The absolute scores are not comparable with the LIVI paper** (MAP@10 0.979 without MaxSim, arXiv v2, Table 9). The paper uses 92 searches on catalogue-quality audio with its own vocal filter. This study uses all 160 files at 32 kbps and no filter.
+- **The absolute scores are not comparable with the LIVI paper** (MAP@10 0.979 without MaxSim, arXiv v2, Table 9). The paper matches 123 of the 160 recordings to Deezer's catalogue (catalogue-quality audio) and uses 92 of them as searches. This study uses all 160 files at 32 kbps.
+
+For reference, version 2 of the paper reports CLEWS without MaxSim at 0.900 on its Covers80 subset (Table 9), close to the 0.888 measured here.
+
 - **Possible training overlap.** LIVI and CLEWS were both trained on Discogs-VI data, which may contain Covers80 songs. I did not check. Differences between conditions are more reliable than absolute levels.
 - **Separated stems are not real instrumental covers.** A real one often replaces the voice with a lead instrument, which helps a melody model. Here the sung melody disappears with the vocals.
 - **The router has an easy job on the stems.** The same separator creates the vocal-free tracks and measures their singing, and 157 of the 160 measure under 5%. Real instrumentals with voice-like instruments will be harder.
 - **Changed lyrics are not tested** (parodies, translations). Covers80 has no labels for them.
-- **The LIVI release used here (commit `fc9c19b`) has no vocal detector.** Version 2 of the paper describes an open classifier, which I did not find in that commit. The Demucs gate is a substitute, not a reproduction of it.
+- **The LIVI release used here (commit `fc9c19b`) has no vocal detector.** Version 2 of the paper replaces the proprietary detector with an open classifier on Whisper encoder features, which flags instrumental and hallucination-prone chunks. I did not find it in that commit. The Demucs gate is a substitute, not a reproduction of it.
 
 ## Next steps
 
-1. Replace Demucs in the router with a small probe on the Whisper features that LIVI already computes, which would make routing almost free.
+1. Route with the chunk classifier from version 2 of the paper, which runs on the Whisper features LIVI already computes, instead of Demucs. This would make routing almost free.
 2. Repeat on SHS100K or Discogs-VI, where the LIVI paper's vocal filter removes real tracks (it keeps 61% of the matched SHS100K tracks).
 3. Measure search time and accuracy with one vector per track against a large set of distractors.
 
